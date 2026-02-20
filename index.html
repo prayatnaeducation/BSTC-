@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BSTCप्रतिभा खोज परीक्षा रजिस्ट्रेशन - प्रयत्न क्लासेज</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            background-color: #e2e8f0; /* Soft slate gray background */
+        }
+        
+        .whatsapp-btn {
+            background-color: #25D366;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Custom theme colors matching the logo */
+        .text-theme-dark { color: #213547; }
+        .bg-theme-dark { background-color: #213547; }
+        .text-theme-blue { color: #3b82f6; }
+        .border-theme-blue { border-color: #3b82f6; }
+    </style>
+</head>
+<body class="text-gray-800 antialiased py-8 px-4">
+
+    <!-- Main Container (Mobile First Design) -->
+    <div class="max-w-lg mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-200">
+        
+        <!-- Header Section with Logo -->
+        <div class="bg-white text-center py-6 px-4 border-b-4 border-slate-800 relative">
+            <!-- Logo Integration -->
+            <img src="LOGO.png" alt="प्रयत्न एजुकेशन लोगो" class="h-28 mx-auto mb-3 object-contain drop-shadow-sm" onerror="this.outerHTML='<h1 class=\'text-3xl font-bold mb-1 text-slate-800\'>Prayatna EDUCATION</h1>'">
+            <p class="text-slate-600 text-sm font-bold tracking-wide">संचालक: देवेंद्र सिंह पुरावत</p>
+        </div>
+
+        <!-- Offer/Highlight Section -->
+        <div class="bg-slate-50 border-b border-slate-200 p-6 text-center">
+            <h2 class="text-2xl font-extrabold text-slate-800 mb-2 drop-shadow-sm">🏆 BSTCप्रतिभा खोज परीक्षा 🏆</h2>
+            <p class="text-slate-600 text-sm font-semibold mb-4">Pre-BSTC परीक्षा की तैयारी के लिए सुनहरा अवसर</p>
+            
+            <div class="inline-block bg-white border-l-4 border-blue-500 rounded shadow-sm p-4 text-left text-sm text-slate-700 w-full">
+                <p class="mb-1"><span class="text-lg">🥇</span> <strong>1st Rank:</strong> 100% मुफ़्त कोचिंग</p>
+                <p class="mb-1"><span class="text-lg">🥈</span> <strong>Top 3:</strong> फीस में 50% की छूट</p>
+                <p><span class="text-lg">🎁</span> <strong>सभी के लिए:</strong> फ्री ऑनलाइन कोर्स (एडमिशन पर)</p>
+            </div>
+            
+            <div class="mt-5 flex justify-center space-x-6 text-sm font-bold text-slate-700 bg-white py-2 rounded-lg shadow-inner border border-gray-100">
+                <span class="flex items-center"><i class="fas fa-calendar-alt text-blue-500 mr-2"></i> 15 मार्च (रविवार)</span>
+                <span class="flex items-center"><i class="fas fa-clock text-blue-500 mr-2"></i> प्रातः 10:00 बजे</span>
+            </div>
+        </div>
+
+        <!-- Registration Form -->
+        <div class="p-6">
+            <h3 class="text-lg font-bold text-slate-800 mb-5 flex items-center">
+                <i class="fas fa-clipboard-list text-blue-500 mr-2"></i> ऑनलाइन रजिस्ट्रेशन फॉर्म (मुफ़्त)
+            </h3>
+            
+            <form id="registrationForm" onsubmit="submitToWhatsApp(event)" class="space-y-5">
+                
+                <!-- Name Field -->
+                <div>
+                    <label for="studentName" class="block text-sm font-semibold text-slate-700 mb-1">छात्र/छात्रा का नाम <span class="text-red-500">*</span></label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-user text-slate-400"></i>
+                        </div>
+                        <input type="text" id="studentName" required placeholder="अपना पूरा नाम लिखें" class="w-full pl-10 pr-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-800 focus:border-transparent transition-all bg-slate-50 focus:bg-white">
+                    </div>
+                </div>
+
+                <!-- Father's Name Field -->
+                <div>
+                    <label for="fatherName" class="block text-sm font-semibold text-slate-700 mb-1">पिता का नाम <span class="text-red-500">*</span></label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-user-tie text-slate-400"></i>
+                        </div>
+                        <input type="text" id="fatherName" required placeholder="पिता का नाम लिखें" class="w-full pl-10 pr-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-800 focus:border-transparent transition-all bg-slate-50 focus:bg-white">
+                    </div>
+                </div>
+
+                <!-- Mobile Number Field -->
+                <div>
+                    <label for="mobileNumber" class="block text-sm font-semibold text-slate-700 mb-1">WhatsApp मोबाइल नंबर <span class="text-red-500">*</span></label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-phone-alt text-slate-400"></i>
+                        </div>
+                        <input type="tel" id="mobileNumber" required pattern="[0-9]{10}" placeholder="10 अंकों का मोबाइल नंबर" class="w-full pl-10 pr-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-800 focus:border-transparent transition-all bg-slate-50 focus:bg-white">
+                    </div>
+                </div>
+
+                <!-- Stream/Class Field -->
+                <div>
+                    <label for="stream" class="block text-sm font-semibold text-slate-700 mb-1">12वीं कक्षा का विषय (Stream) <span class="text-red-500">*</span></label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-book text-slate-400"></i>
+                        </div>
+                        <select id="stream" required class="w-full pl-10 pr-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-800 focus:border-transparent bg-slate-50 focus:bg-white transition-all appearance-none">
+                            <option value="" disabled selected>अपना विषय चुनें</option>
+                            <option value="Arts (कला वर्ग)">Arts (कला वर्ग)</option>
+                            <option value="Science (विज्ञान वर्ग)">Science (विज्ञान वर्ग)</option>
+                            <option value="Commerce (वाणिज्य वर्ग)">Commerce (वाणिज्य वर्ग)</option>
+                            <option value="Agriculture (कृषि विज्ञान)">Agriculture (कृषि विज्ञान)</option>
+                            <option value="Other (अन्य)">Other (अन्य)</option>
+                        </select>
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                            <i class="fas fa-chevron-down text-slate-400 text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Village/City Field -->
+                <div>
+                    <label for="village" class="block text-sm font-semibold text-slate-700 mb-1">गाँव / शहर का नाम <span class="text-red-500">*</span></label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-map-marker-alt text-slate-400"></i>
+                        </div>
+                        <input type="text" id="village" required placeholder="अपने गाँव या शहर का नाम लिखें" class="w-full pl-10 pr-3 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-800 focus:border-transparent transition-all bg-slate-50 focus:bg-white">
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-5 pb-2">
+                    <button type="submit" class="whatsapp-btn w-full text-white font-bold py-3.5 px-4 rounded-xl flex justify-center items-center text-lg shadow-lg">
+                        <i class="fab fa-whatsapp text-2xl mr-2"></i> WhatsApp पर फॉर्म भेजें
+                    </button>
+                    <p class="text-center text-xs text-slate-500 mt-4 bg-slate-50 p-2 rounded border border-slate-100">
+                        <i class="fas fa-shield-alt text-slate-400 mr-1"></i> बटन दबाने पर यह जानकारी सुरक्षित रूप से कोचिंग के WhatsApp पर सेंड हो जाएगी।
+                    </p>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Footer Info -->
+        <div class="bg-slate-800 p-5 text-center text-sm text-slate-200">
+            <p class="font-bold text-white mb-1"><i class="fas fa-map-pin text-blue-400 mr-1"></i> परीक्षा केंद्र (Exam Center):</p>
+            <p class="text-slate-300">प्रयत्न क्लासेज, कोटा रोड, त्रिवेणी, राजस्थान</p>
+            <div class="mt-3 pt-3 border-t border-slate-700 inline-block">
+                <p>📞 सहायता के लिए कॉल करें: <a href="tel:9588818840" class="text-white font-bold hover:text-blue-400 transition-colors">9588818840</a></p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript to handle WhatsApp redirection -->
+    <script>
+        function submitToWhatsApp(event) {
+            // Prevent default form submission
+            event.preventDefault();
+
+            // Get form values
+            const name = document.getElementById('studentName').value;
+            const father = document.getElementById('fatherName').value;
+            const mobile = document.getElementById('mobileNumber').value;
+            const stream = document.getElementById('stream').value;
+            const village = document.getElementById('village').value;
+
+            // Target WhatsApp Number (without + symbol)
+            const whatsappNumber = "919588818840"; // Added 91 for India
+
+            // Format the message with the new exam name
+            const message = `*🏆 BSTCप्रतिभा खोज परीक्षा - रजिस्ट्रेशन 🏆*\n\n` +
+                            `नमस्ते सर, मैं 15 मार्च को होने वाली 'BSTCप्रतिभा खोज परीक्षा' के लिए अपना रजिस्ट्रेशन करा रहा/रही हूँ:\n\n` +
+                            `👤 *छात्र का नाम:* ${name}\n` +
+                            `👨‍💼 *पिता का नाम:* ${father}\n` +
+                            `📱 *मोबाइल नंबर:* ${mobile}\n` +
+                            `📚 *विषय (Stream):* ${stream}\n` +
+                            `📍 *गाँव/शहर:* ${village}\n\n` +
+                            `_कृपया मेरी सीट पक्की करें।_`;
+
+            // Encode the message for URL
+            const encodedMessage = encodeURIComponent(message);
+
+            // Create WhatsApp URL (Universal Link)
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+            // Open WhatsApp in a new tab/window
+            window.open(whatsappURL, '_blank');
+        }
+    </script>
+</body>
+</html>
